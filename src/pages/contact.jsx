@@ -1,11 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, MessageCircle, Send } from "lucide-react";
+import { ArrowUpRight, Check, Clock, Copy, Mail, MessageCircle, Send } from "lucide-react";
 import OrbitalGalaxy from "../components/ui/galaxy.jsx";
 
-const WHATSAPP_NUMBER = "5588988853140";
+import {
+  EMAIL,
+  HORARIO_ATENDIMENTO,
+  INSTAGRAM_USER,
+  TEMPO_RESPOSTA,
+  whatsappLink,
+} from "../data/contact.js";
+
 const MENSAGE_WHATS = "Olá tudo bem? gostaria de criar um site com você.";
-const INSTAGRAM_USER = "luizdev2";
-const EMAIL = "luizxdeveloper@gmail.com";
 
 const OTHER = "Outro";
 const PROJECT_TYPES = [
@@ -108,7 +113,7 @@ export default function Contact() {
       `Olá! Me chamo ${name}.\n` +
       `Tenho interesse em: ${interest}.\n\n` +
       `${message}`;
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const url = whatsappLink(text);
 
     setWhatsappUrl(url);
     window.open(url, "_blank", "noopener,noreferrer");
@@ -157,7 +162,7 @@ export default function Contact() {
       id: "whatsapp",
       name: "WhatsApp",
       detail: "Resposta mais rápida",
-      href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MENSAGE_WHATS)}`,
+      href: whatsappLink(MENSAGE_WHATS),
       icon: <MessageCircle size={20} aria-hidden="true" />,
       color: "#4ade80",
       isExternal: true,
@@ -297,6 +302,24 @@ export default function Contact() {
               })}
             </ul>
 
+            <div
+              data-reveal
+              className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm"
+            >
+              <Clock
+                size={18}
+                className="mt-0.5 shrink-0 text-white/40"
+                aria-hidden="true"
+              />
+              <p className="text-white/55">
+                <span className="block font-semibold text-white">
+                  Horário de atendimento
+                </span>
+                {HORARIO_ATENDIMENTO}
+                <span className="block">{TEMPO_RESPOSTA}</span>
+              </p>
+            </div>
+
             {copyError && (
               <p role="status" className="mt-2 text-xs text-red-300">
                 Não foi possível copiar o e-mail. Você pode selecioná-lo e copiar
@@ -305,7 +328,7 @@ export default function Contact() {
             )}
           </div>
 
-          <div data-reveal="right" style={{ "--reveal-delay": "200ms" }} className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:backdrop-blur-md sm:p-8">
+          <div id="contact-form" data-reveal="right" style={{ "--reveal-delay": "200ms" }} className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:backdrop-blur-md sm:p-8">
             <h3 className="text-lg font-medium text-white">
               Conte sobre o seu projeto
             </h3>

@@ -2,8 +2,11 @@ import Navbar from "./pages/navbar"
 import Home from "./pages/home"
 import About from "./pages/about"
 import Projects from "./pages/projects"
+import Automation from "./pages/automation"
+import HowItWorks from "./pages/how-it-works"
 import Contact from "./pages/contact"
 import BackToTop from "./components/ui/back-to-top"
+import WhatsAppFloat from "./components/ui/whatsapp-float"
 import useScrollReveal from "./hooks/useScrollReveal"
 
 function App() {
@@ -24,10 +27,13 @@ function App() {
         <Home />
         <About />
         <Projects />
+        <Automation />
+        <HowItWorks />
         <Contact />
       </main>
 
       <BackToTop />
+      <WhatsAppFloat />
     </>
   )
 }
