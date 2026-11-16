@@ -24,7 +24,7 @@ export default function Home() {
       <span className="text-[#f8f8f2]">=</span>
     </span>,
     <span key="learning" className="pl-4 text-[#f1fa8c]">
-      "sempre aprendendo"
+      "sites que trazem clientes"
     </span>,
     <span key="next-project" className="text-[#6272a4]">
       // próximo passo: seu projeto
@@ -75,7 +75,7 @@ export default function Home() {
               className="text-emerald-300"
               aria-hidden="true"
             />
-            Disponível para aprender e colaborar
+            Sites para negócios locais
           </div>
 
           <h1 data-reveal style={{ "--reveal-delay": "100ms" }} className="max-w-3xl text-5xl font-light leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
@@ -86,8 +86,9 @@ export default function Home() {
           </h1>
 
           <p data-reveal style={{ "--reveal-delay": "200ms" }} className="mt-7 max-w-xl text-base leading-relaxed text-white/55 sm:text-lg">
-            Desenvolvedor web em evolução, transformando ideias em experiências
-            digitais simples, acessíveis e feitas com cuidado.
+            Crio sites rápidos que colocam o seu negócio no Google e levam
+            clientes direto para o seu WhatsApp. Para barbearias, clínicas,
+            escritórios, academias, pet shops e estúdios.
           </p>
 
           <div data-reveal style={{ "--reveal-delay": "300ms" }} className="mt-9 flex flex-col gap-3 min-[440px]:flex-row">
@@ -95,7 +96,7 @@ export default function Home() {
               href="#projects"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-white/85"
             >
-              Conheça meus projetos
+              Ver projetos
               <ArrowDown size={16} aria-hidden="true" />
             </a>
 
@@ -103,7 +104,7 @@ export default function Home() {
               href="#contact"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-medium text-white/70 transition-colors hover:border-white/35 hover:text-white"
             >
-              Vamos conversar
+              Pedir um site
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
@@ -113,7 +114,7 @@ export default function Home() {
               className="h-1.5 w-1.5 rounded-full bg-emerald-300"
               aria-hidden="true"
             />
-            Aprendendo, construindo e melhorando a cada projeto.
+            Atendimento direto comigo, do primeiro contato à publicação.
           </p>
         </div>
 

@@ -5,7 +5,6 @@ import useNarrow from "../hooks/useNarrow.js";
 const skills = [
     {
         name: "HTML",
-        level: "Fundamento",
         icon: (
             <svg viewBox="0 0 128 128" className="h-8 w-8" aria-hidden="true">
                 <path fill="#E44D26" d="M19.037 113.876L8.934 1.292h110.13l-10.138 112.584-45.064 12.544z" />
@@ -17,7 +16,6 @@ const skills = [
     },
     {
         name: "CSS",
-        level: "Fundamento",
         icon: (
             <svg viewBox="0 0 128 128" className="h-8 w-8" aria-label="CSS">
                 <path
@@ -34,7 +32,6 @@ const skills = [
     },
     {
         name: "JavaScript",
-        level: "Básico",
         icon: (
             <svg viewBox="0 0 128 128" className="h-8 w-8" aria-hidden="true">
                 <path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z" />
@@ -44,7 +41,6 @@ const skills = [
     },
     {
         name: "React",
-        level: "Aprendendo",
         icon: (
             <svg viewBox="0 0 128 128" className="h-8 w-8" aria-label="React">
                 <g fill="none" stroke="#61DAFB" strokeWidth="4">
@@ -58,7 +54,6 @@ const skills = [
     },
     {
         name: "Git",
-        level: "Básico",
         icon: (
             <svg viewBox="0 0 128 128" className="h-8 w-8" aria-hidden="true">
                 <path fill="#F34F29" d="M124.742 58.378L69.625 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.685 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.463 6.609 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 01-13.683 0 9.677 9.677 0 01-2.105-10.521L68.574 47.933l-.002 34.341a9.708 9.708 0 012.559 1.828c3.778 3.777 3.778 9.898 0 13.683-3.779 3.777-9.904 3.777-13.679 0-3.778-3.784-3.778-9.905 0-13.683a9.65 9.65 0 013.167-2.11V47.333a9.581 9.581 0 01-3.167-2.109c-2.862-2.861-3.551-7.06-2.083-10.576L40.836 20.333 3.229 57.939a8.127 8.127 0 000 11.499l55.117 55.114c3.172 3.174 8.32 3.174 11.497 0l54.899-54.894a8.135 8.135 0 000-11.28" />
@@ -67,7 +62,6 @@ const skills = [
     },
     {
         name: "Tailwind",
-        level: "Básico",
         icon: (
             <svg viewBox="0 0 128 128" className="h-8 w-8" aria-hidden="true">
                 <path d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597 6.398-8.531 13.867-11.73 22.398-9.597 4.871 1.214 8.352 4.746 12.207 8.66C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602-6.399 8.536-13.867 11.735-22.399 9.602-4.87-1.215-8.347-4.746-12.207-8.66-6.27-6.367-13.53-13.738-29.394-13.738zM32.004 64c-17.066 0-27.73 8.531-32 25.602C6.402 81.066 13.87 77.867 22.402 80c4.871 1.215 8.352 4.746 12.207 8.66 6.274 6.367 13.536 13.738 29.395 13.738 17.066 0 27.73-8.53 32-25.597-6.399 8.531-13.867 11.73-22.399 9.597-4.87-1.214-8.347-4.746-12.207-8.66C55.128 71.371 47.868 64 32.004 64z" fill="#38bdf8" />
@@ -76,7 +70,6 @@ const skills = [
     },
     {
         name: "Vite",
-        level: "Básico",
         icon: (
             <svg viewBox="0 0 128 128" className="h-8 w-8" aria-hidden="true">
                 <defs>
@@ -96,24 +89,6 @@ const skills = [
         ),
     }
 ];
-
-const levelColors = {
-    Fundamento: {
-        bg: "bg-white/10",
-        text: "text-white/70",
-        dot: "bg-[#a3c586]",
-    },
-    Básico: {
-        bg: "bg-white/10",
-        text: "text-white/70",
-        dot: "bg-[#7abce0]",
-    },
-    Aprendendo: {
-        bg: "bg-white/10",
-        text: "text-white/70",
-        dot: "bg-[#f2b477]",
-    },
-};
 
 export default function About() {
     const narrow = useNarrow();
@@ -137,7 +112,7 @@ export default function About() {
 
             <div className="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col justify-center">
                 <p data-reveal className="mb-4 text-xs uppercase tracking-[0.2em] text-white/40">
-                    Um pouco sobre mim
+                    Sobre mim
                 </p>
 
                 <div>
@@ -147,22 +122,22 @@ export default function About() {
                         id="about-title"
                         className="max-w-3xl text-4xl font-light leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]"
                     >
-                        Pequenos passos.
+                        Seu negócio
                         <span className="block text-white/60">
-                            Boas experiências na web.
+                            visto e encontrado.
                         </span>
                     </h2>
 
                     <div data-reveal style={{ "--reveal-delay": "200ms" }} className="mt-5 grid max-w-3xl gap-5 text-sm leading-relaxed text-white/50 sm:grid-cols-2 sm:gap-8">
                         <p>
-                            Crio sites claros, acessíveis e agradáveis de usar, combinando
-                            atenção aos detalhes com soluções práticas para cada projeto.
+                            Sou o Luiz Henrique, desenvolvedor web. Faço sites rápidos e
+                            fáceis de usar no celular, pensados para o seu negócio aparecer
+                            no Google e receber pedidos de orçamento pelo WhatsApp.
                         </p>
 
                         <p>
-                            Desenvolvi alguns sites para diferentes segmentos.
-                            Cada projeto ampliou minhas habilidades e me permitiu explorar
-                            novas formas de criar experiências digitais.
+                            Já criei sites para estúdio de tatuagem, advocacia, pet shop e
+                            academia. Você fala direto comigo, do briefing à publicação.
                         </p>
                     </div>
 
@@ -175,8 +150,6 @@ export default function About() {
                             aria-label="Lista de habilidades"
                         >
                             {skills.map((skill, index) => {
-                                const colors = levelColors[skill.level];
-
                                 return (
                                     <li
                                         key={skill.name}
@@ -186,20 +159,9 @@ export default function About() {
                                     >
                                         <span className="shrink-0">{skill.icon}</span>
 
-                                        <div className="min-w-0">
-                                            <p className="truncate text-sm font-semibold text-white">
-                                                {skill.name}
-                                            </p>
-                                            <span
-                                                className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium ${colors.bg} ${colors.text}`}
-                                            >
-                                                <span
-                                                    className={`h-1.5 w-1.5 rounded-full ${colors.dot}`}
-                                                    aria-hidden="true"
-                                                />
-                                                {skill.level}
-                                            </span>
-                                        </div>
+                                        <p className="min-w-0 truncate text-sm font-semibold text-white">
+                                            {skill.name}
+                                        </p>
                                     </li>
                                 );
                             })}
@@ -211,7 +173,7 @@ export default function About() {
                         href="#projects"
                         className="mt-10 inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm text-white/70 transition-all hover:border-white/40 hover:text-white"
                     >
-                        Veja o que tenho criado
+                        Veja os projetos
                         <ArrowUpRight size={17} aria-hidden="true" />
                     </a>
                 </div>
