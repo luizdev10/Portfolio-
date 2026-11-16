@@ -1,10 +1,14 @@
 ﻿import { OrbitalHeroSection } from "../components/ui/orbital-hero-section.jsx";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Code } from "lucide-react";
 import useNarrow from "../hooks/useNarrow.js";
 
+// TODO: preencher "github" com a URL do repositório de cada projeto para exibir o botão "Ver código".
+// TODO: trocar as imagens em /public/projetos/*.webp (1280x720) por capturas reais dos sites.
 const projects = [
   {
     id: "proj-tatuador",
+    image: "studio-tattoo",
+    imageAlt: "Prévia do site Studio Tattoo, com galeria de trabalhos e agendamento de estúdio de tatuagem",
     kind: "Demonstração",
     title: "Studio Tattoo",
     description:
@@ -16,6 +20,8 @@ const projects = [
   },
   {
     id: "proj-advocacia",
+    image: "advocacia",
+    imageAlt: "Prévia do site de advocacia, com apresentação do escritório e áreas de atuação",
     kind: "Demonstração",
     title: "Advocacia",
     description:
@@ -27,6 +33,8 @@ const projects = [
   },
   {
     id: "proj-petshop",
+    image: "petshop",
+    imageAlt: "Prévia da landing page de pet shop, com serviços e botão de WhatsApp",
     kind: "Template",
     title: "Pet shop",
     description:
@@ -38,6 +46,8 @@ const projects = [
   },
   {
     id: "proj-Academia",
+    image: "academia",
+    imageAlt: "Prévia da landing page de academia, com modalidades e botão de WhatsApp",
     kind: "Template",
     title: "Academia",
     description:
@@ -49,6 +59,8 @@ const projects = [
   },
   {
     id: "proj-portfolio",
+    image: "portfolio",
+    imageAlt: "Prévia deste portfólio, com fundo espacial e lista de projetos",
     title: "Este Portfólio",
     description:
       "Portfólio pessoal construído com React e Tailwind CSS v4, com foco em acessibilidade e na experiência de quem visita.",
@@ -108,53 +120,74 @@ export default function Projects() {
                 style={{ "--reveal-delay": `${index * 120}ms` }}
                 className="group rounded-2xl border border-white/10 bg-white/5 p-5 sm:backdrop-blur-sm transition-all duration-300 hover:border-white/20"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <h3 className="truncate text-base font-semibold text-white">
-                        {proj.title}
-                      </h3>
-                      {proj.kind && (
-                        <span className="shrink-0 rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/55">
-                          {proj.kind}
-                        </span>
-                      )}
-                    </div>
+                <img
+                  src={`${import.meta.env.BASE_URL}projetos/${proj.image}.webp`}
+                  alt={proj.imageAlt}
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                  className="mb-4 aspect-video w-full rounded-xl border border-white/10 object-cover"
+                />
 
-                    <p className="mt-1.5 text-sm leading-relaxed text-white/55">
-                      {proj.description}
-                    </p>
+                <div className="flex items-center gap-2">
+                  <h3 className="truncate text-base font-semibold text-white">
+                    {proj.title}
+                  </h3>
+                  {proj.kind && (
+                    <span className="shrink-0 rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/55">
+                      {proj.kind}
+                    </span>
+                  )}
+                </div>
 
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {proj.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full px-2.5 py-0.5 text-[11px] font-medium"
-                          style={{
-                            background: proj.accent + "28",
-                            color: proj.accent,
-                          }}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                <p className="mt-1.5 text-sm leading-relaxed text-white/55">
+                  {proj.description}
+                </p>
 
-                  <div className="flex shrink-0 gap-2">
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {proj.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full px-2.5 py-0.5 text-[11px] font-medium"
+                      style={{
+                        background: proj.accent + "28",
+                        color: proj.accent,
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {(proj.link || proj.github) && (
+                  <div className="mt-4 flex flex-wrap gap-2">
                     {proj.link && (
                       <a
                         href={proj.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={"Código-fonte de " + proj.title}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-white/40 transition-colors hover:border-white/30 hover:text-white/80"
+                        aria-label={`Ver site ${proj.title} (abre em nova aba)`}
+                        className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
                       >
-                        <ExternalLink size={14} />
+                        Ver site
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    )}
+                    {proj.github && (
+                      <a
+                        href={proj.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Ver código de ${proj.title} (abre em nova aba)`}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white/70 transition-colors hover:border-white/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                      >
+                        Ver código
+                        <Code size={13} aria-hidden="true" />
                       </a>
                     )}
                   </div>
-                </div>
+                )}
               </li>
             ))}
           </ul>
