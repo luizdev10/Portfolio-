@@ -397,7 +397,7 @@ export default function Contact() {
                     required
                     value={form.otherType}
                     onChange={handleChange}
-                    placeholder="Ex.: Pagina para capitação de clientes"
+                    placeholder="Ex.: Página para captação de clientes"
                     aria-invalid={Boolean(errors.otherType)}
                     aria-describedby={
                       errors.otherType ? "contact-other-error" : undefined

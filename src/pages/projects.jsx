@@ -5,9 +5,10 @@ import useNarrow from "../hooks/useNarrow.js";
 const projects = [
   {
     id: "proj-tatuador",
+    kind: "Demonstração",
     title: "Studio Tattoo",
     description:
-      "Site para estúdio de tatuagem com galeria de trabalhos, agendamento e perfil do artista.",
+      "Mostra o portfólio dos tatuadores e facilita o pedido de orçamento. Tem galeria de trabalhos, perfil dos artistas e agendamento.",
     tags: ["HTML", "CSS", "JavaScript", "React", "Vite", "Tailwind"],
     link: "https://luizdev10.github.io/tattooProject/",
     github: "",
@@ -15,9 +16,10 @@ const projects = [
   },
   {
     id: "proj-advocacia",
+    kind: "Demonstração",
     title: "Advocacia",
     description:
-      "Site para advocacia com galeria de trabalhos, agendamento e perfil do adv.",
+      "Passa credibilidade para quem procura um advogado. Apresenta o escritório, as áreas de atuação e um caminho direto para o contato.",
     tags: ["HTML", "CSS", "JavaScript", "React", "Vite", "Tailwind"],
     link: "https://luizdev10.github.io/PROJETO-ADVOCACIA/",
     github: "",
@@ -25,9 +27,10 @@ const projects = [
   },
   {
     id: "proj-petshop",
+    kind: "Template",
     title: "Pet shop",
     description:
-      "Landing page para pet shop com secao de servicos, aba para agendamento de consultas e botao de agendamento via WhatsApp.",
+      "Landing page que apresenta os serviços do pet shop e leva o tutor direto ao WhatsApp para marcar o atendimento.",
     tags: ["HTML", "CSS", "JavaScript", "Vite", "Tailwind", "React",],
     link: "https://luizdev10.github.io/petshop-site/",
     github: "",
@@ -35,19 +38,20 @@ const projects = [
   },
   {
     id: "proj-Academia",
+    kind: "Template",
     title: "Academia",
     description:
-      "Landing page para Academia com secao de servicos, aba para agendamento de consultas e botao de agendamento via WhatsApp.",
+      "Landing page que apresenta as modalidades e os serviços da academia e leva o interessado direto ao WhatsApp para pedir informações.",
     tags: ["HTML", "CSS", "JavaScript", "Vite", "Tailwind", "React",],
-    link: "https://luizdev10.github.io/academia/",
+    link: "https://luizdev10.github.io/tamplateAcademia/",
     github: "",
     accent: "#fb923c",
   },
   {
     id: "proj-portfolio",
-    title: "Este Portfolio",
+    title: "Este Portfólio",
     description:
-      "Portfolio pessoal construído com React e Tailwind CSS v4. Foco em acessibilidade e experiencia do usuario.",
+      "Portfólio pessoal construído com React e Tailwind CSS v4, com foco em acessibilidade e na experiência de quem visita.",
     tags: ["React", "Tailwind", "Vite"],
     accent: "#5fd8ff",
     github: "",
@@ -87,12 +91,12 @@ export default function Projects() {
             className="text-4xl font-light leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]"
           >
             O que tenho
-            <span className="block text-white/60">construido.</span>
+            <span className="block text-white/60">construído.</span>
           </h2>
 
           <p data-reveal style={{ "--reveal-delay": "200ms" }} className="mt-5 max-w-md text-sm leading-relaxed text-white/50">
-            alguns sites desenvolvidos do zero, cada um com desafios e
-            aprendizados proprios.
+            Alguns sites desenvolvidos do zero, cada um com desafios e
+            aprendizados próprios.
           </p>
 
           <ul className="mt-10 flex flex-col gap-4" aria-label="Lista de projetos">
@@ -106,9 +110,16 @@ export default function Projects() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-base font-semibold text-white">
-                      {proj.title}
-                    </h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="truncate text-base font-semibold text-white">
+                        {proj.title}
+                      </h3>
+                      {proj.kind && (
+                        <span className="shrink-0 rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/55">
+                          {proj.kind}
+                        </span>
+                      )}
+                    </div>
 
                     <p className="mt-1.5 text-sm leading-relaxed text-white/55">
                       {proj.description}
