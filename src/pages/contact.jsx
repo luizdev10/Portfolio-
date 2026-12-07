@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Clock, Copy, Mail, MessageCircle, Send } from "lucide-react";
-import OrbitalGalaxy from "../components/ui/galaxy.jsx";
 
 import {
   EMAIL,
@@ -9,6 +8,7 @@ import {
   TEMPO_RESPOSTA,
   whatsappLink,
 } from "../data/contact.js";
+import { PrivacyButton, PrivacyDialog } from "../components/ui/privacy.jsx";
 
 const MENSAGE_WHATS = "Olá tudo bem? gostaria de criar um site com você.";
 
@@ -41,10 +41,10 @@ function InstagramIcon({ size = 20 }) {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none sm:backdrop-blur-sm transition-colors focus:border-white/35";
+  "w-full rounded-xl border border-white/12 bg-[#05060a] px-4 py-3 text-sm text-[#edeae3] placeholder:text-[#edeae3]/35 outline-none transition-colors focus:border-[#5fd8ff]";
 
 const labelClass =
-  "mb-1.5 block text-xs uppercase tracking-[0.14em] text-white/45";
+  "mb-2 block text-sm text-[#edeae3]/70";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -189,37 +189,29 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative isolate min-h-screen w-full overflow-hidden bg-black px-6 py-24 text-white sm:px-10 lg:px-20"
+      className="relative isolate min-h-screen w-full overflow-hidden px-6 pb-44 pt-24 text-[#edeae3] sm:px-10 lg:px-20"
     >
-      <div className="absolute inset-0">
-        <OrbitalGalaxy />
-      </div>
+      <div className="horizon" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-12rem)] max-w-6xl flex-col justify-center">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-12rem)] max-w-7xl flex-col justify-center">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           <div>
-            <p data-reveal className="mb-4 text-xs uppercase tracking-[0.2em] text-white/40">
-              Contato
-            </p>
-
             <h2
               data-reveal
-              style={{ "--reveal-delay": "100ms" }}
               id="contact-title"
-              className="text-4xl font-light leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]"
+              className="text-4xl font-bold leading-none tracking-[-0.03em] sm:text-6xl"
             >
-              Vamos criar o
-              <span className="block text-white/60">seu site?</span>
+              Vamos colocar seu site <span className="text-[#5fd8ff]">em órbita?</span>
             </h2>
 
-            <p data-reveal style={{ "--reveal-delay": "200ms" }} className="mt-5 max-w-md text-sm leading-relaxed text-white/50">
+            <p data-reveal style={{ "--reveal-delay": "200ms" }} className="mt-6 max-w-md text-base leading-relaxed text-[#edeae3]/65">
               Tem uma ideia, um negócio ou um projeto pessoal que precisa de um
               lugar na web? Me conta o que você imagina e eu retorno o mais
               rápido possível para conversarmos.
             </p>
 
             <ul
-              className="mt-9 flex flex-col gap-3"
+              className="mt-9 border-t border-white/12"
               aria-label="Canais de contato"
             >
               {channels.map((c, index) => {
@@ -274,6 +266,7 @@ export default function Contact() {
                   <li
                     key={c.name}
                     data-reveal="left"
+                    className="border-b border-white/12"
                     style={{ "--reveal-delay": `${300 + index * 100}ms` }}
                   >
                     {c.id === "email" ? (
@@ -283,7 +276,7 @@ export default function Contact() {
                         aria-label={
                           copied ? "E-mail copiado" : `Copiar e-mail ${EMAIL}`
                         }
-                        className="group flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 text-left sm:backdrop-blur-sm transition-all duration-300 hover:border-white/25 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                        className="group flex w-full items-center gap-4 px-1 py-4 text-left transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
                       >
                         {channelContent}
                       </button>
@@ -292,7 +285,7 @@ export default function Contact() {
                         href={c.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 sm:backdrop-blur-sm transition-all duration-300 hover:border-white/25 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                        className="group flex items-center gap-4 px-1 py-4 transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
                       >
                         {channelContent}
                       </a>
@@ -304,7 +297,7 @@ export default function Contact() {
 
             <div
               data-reveal
-              className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm"
+              className="mt-6 flex items-start gap-3 px-1 text-sm"
             >
               <Clock
                 size={18}
@@ -328,8 +321,8 @@ export default function Contact() {
             )}
           </div>
 
-          <div id="contact-form" data-reveal="right" style={{ "--reveal-delay": "200ms" }} className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:backdrop-blur-md sm:p-8">
-            <h3 className="text-lg font-medium text-white">
+          <div id="contact-form" data-reveal="right" style={{ "--reveal-delay": "200ms" }} className="rounded-3xl border border-white/12 bg-[#0d0f17] p-6 shadow-2xl shadow-black/60 sm:p-8">
+            <h3 className="font-display text-2xl font-bold tracking-[-0.02em]">
               Conte sobre o seu projeto
             </h3>
             <p className="mt-1 text-sm text-white/45">
@@ -388,7 +381,7 @@ export default function Contact() {
                         key={t}
                         className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-all duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white/50 ${
                           active
-                            ? "border-white bg-white font-medium text-black"
+                            ? "border-[#5fd8ff] bg-[#5fd8ff] font-medium text-[#05060a]"
                             : "border-white/10 bg-white/5 text-white/60 hover:border-white/30 hover:text-white"
                         }`}
                       >
@@ -479,11 +472,16 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-white/85"
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#edeae3] px-6 py-3.5 text-sm font-semibold text-[#05060a] transition-colors hover:bg-white"
               >
                 Enviar pelo WhatsApp
                 <Send size={15} aria-hidden="true" />
               </button>
+
+              <p className="text-center text-xs text-[#edeae3]/55">
+                Seus dados são usados só para responder você.{" "}
+                <PrivacyButton>Política de privacidade</PrivacyButton>
+              </p>
 
               {sent && (
                 <p
@@ -506,10 +504,12 @@ export default function Contact() {
           </div>
         </div>
 
-        <p data-reveal className="mt-16 text-center text-xs text-white/40">
-          © {year} Luiz Henrique · Feito com React e Tailwind
-        </p>
+        <PrivacyDialog />
       </div>
+      <p className="absolute inset-x-0 bottom-12 z-10 px-16 text-center text-xs leading-relaxed text-[#edeae3]/60">
+        © {year} Luiz Henrique · Sites para negócios locais ·{" "}
+        <PrivacyButton>Privacidade</PrivacyButton>
+      </p>
     </section>
   );
 }

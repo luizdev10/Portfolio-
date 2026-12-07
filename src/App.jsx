@@ -1,9 +1,10 @@
 import Navbar from "./pages/navbar"
+import OrbitalGalaxy from "./components/ui/galaxy"
 import Home from "./pages/home"
 import About from "./pages/about"
 import Projects from "./pages/projects"
-import Automation from "./pages/automation"
 import HowItWorks from "./pages/how-it-works"
+import Faq from "./pages/faq"
 import Contact from "./pages/contact"
 import BackToTop from "./components/ui/back-to-top"
 import WhatsAppFloat from "./components/ui/whatsapp-float"
@@ -23,12 +24,17 @@ function App() {
 
       <Navbar />
 
+      {/* Um céu só, fixo atrás da página inteira */}
+      <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
+        <OrbitalGalaxy starCount={900} />
+      </div>
+
       <main id="main-content">
         <Home />
         <About />
         <Projects />
-        <Automation />
         <HowItWorks />
+        <Faq />
         <Contact />
       </main>
 

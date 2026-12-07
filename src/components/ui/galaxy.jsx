@@ -18,28 +18,6 @@ export function OrbitalGalaxy({
   paused = false,
   className = "",
   children,
-  yearSeconds,
-  apex,
-  viewRadius,
-  tilt,
-  spin,
-  roll,
-  lead,
-  focus,
-  scrim,
-  scrimStrength,
-  interactive,
-  planets,
-  trailYears,
-  compress,
-  maxTurns,
-  planeSpread,
-  eccentricity,
-  alignToCourse,
-  glow,
-  showOrbits,
-  showSunTrack,
-  sunColor,
   ...rest
 }) {
   const hostRef = useRef(null);
@@ -116,7 +94,7 @@ export function OrbitalGalaxy({
     }
 
     function render() {
-      ctx.fillStyle = "#000000";
+      ctx.fillStyle = "#05060a";
       ctx.fillRect(0, 0, width, height);
 
       for (let s = 0; s < starN; s++) {
@@ -189,7 +167,7 @@ export function OrbitalGalaxy({
   return (
     <div
       ref={hostRef}
-      className={`relative isolate h-full w-full overflow-hidden bg-black ${className}`}
+      className={`relative isolate h-full w-full overflow-hidden bg-[#05060a] ${className}`}
       {...rest}
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />

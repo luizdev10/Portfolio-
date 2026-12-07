@@ -30,7 +30,7 @@ export default function Logo({ size = 40, showText = true, className = "" }) {
             Luiz
           </span>
           <span className="mt-1.5 text-[10px] uppercase tracking-[0.22em] text-white/40">
-            Web Developer
+            Sites para negócios
           </span>
         </span>
       )}

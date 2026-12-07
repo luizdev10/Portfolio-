@@ -6,6 +6,7 @@ const links = [
     { nome: "Início", url: "#home" },
     { nome: "Sobre", url: "#about" },
     { nome: "Projetos", url: "#projects" },
+    { nome: "Perguntas", url: "#faq" },
     { nome: "Contato", url: "#contact" },
 ];
 
@@ -83,7 +84,7 @@ export default function Navbar() {
                 </a>
 
                 <div className="flex items-center gap-5">
-                    <ul className="hidden items-center gap-1 md:flex">
+                    <ul className="hidden items-center gap-1 lg:flex">
                         {links.map((item) => {
                             const isActive = activeId === item.url.slice(1);
 
@@ -113,7 +114,7 @@ export default function Navbar() {
 
                     <a
                         href="#contact"
-                        className="hidden items-center gap-2 rounded-full border border-[#bd93f9]/35 bg-[#bd93f9]/10 px-4 py-2.5 text-sm font-medium text-[#f8f8f2] transition-all hover:border-[#bd93f9]/70 hover:bg-[#bd93f9]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bd93f9] md:inline-flex"
+                        className="hidden items-center gap-2 rounded-full border border-[#bd93f9]/35 bg-[#bd93f9]/10 px-4 py-2.5 text-sm font-medium text-[#f8f8f2] transition-all hover:border-[#bd93f9]/70 hover:bg-[#bd93f9]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bd93f9] lg:inline-flex"
                     >
                         Fale comigo
                         <ChevronRight
@@ -124,7 +125,7 @@ export default function Navbar() {
                     </a>
 
                     <button
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/70 transition-colors hover:border-[#bd93f9]/40 hover:text-[#f8f8f2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bd93f9] md:hidden"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/70 transition-colors hover:border-[#bd93f9]/40 hover:text-[#f8f8f2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bd93f9] lg:hidden"
                         type="button"
                         aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
                         aria-expanded={menuAberto}
@@ -139,7 +140,7 @@ export default function Navbar() {
             {menuAberto && (
                 <ul
                     id="mobile-navigation"
-                    className="absolute left-4 right-4 top-[calc(100%+0.5rem)] flex flex-col gap-1 rounded-2xl border border-white/10 bg-[#17171f]/95 p-2 shadow-2xl shadow-black/40 md:hidden"
+                    className="absolute left-4 right-4 top-[calc(100%+0.5rem)] flex flex-col gap-1 rounded-2xl border border-white/10 bg-[#17171f] p-2 shadow-2xl shadow-black/40 lg:hidden"
                 >
                     {links.map((item) => {
                         const isActive = activeId === item.url.slice(1);
